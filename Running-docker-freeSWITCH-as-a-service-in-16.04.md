@@ -30,11 +30,12 @@ sudo systemctl daemon-reload
 
 ### Mapping a local path to the docker container
 This is really useful to ensure that you can modify your configurations that the docker container is using. First the setup.
-
+```
 Local host home: /home/ubuntu
 Local host conf path: /home/ubuntu/freeswitch_conf
 Docker local conf path: /root/freeswitch
 Docker freeswitch location: /usr/local/freeswitch/conf
+```
 
 ```
 # Download the freeswitch source
@@ -58,6 +59,11 @@ If you still wish to change it:
 ```
 -r /usr/local/freeswitch/conf
 ```
+
+** Making changes to local freeswitch**
+
+Whenever you make a change make sure to run:
+```sudo docker exec -it freeswitch-run /bin/fs_sync```
 
 # Running
 ```
